@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f6f3;
+  --foreground: #262a27;
+  --muted: #747a74;
+  --line: #e5e6e1;
+  --accent: #687e70;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, "Noto Sans Thai", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.page-shell {
+  width: min(1040px, calc(100% - 64px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-title { font-size: 14px; font-weight: 700; }
+
+.profile {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 58px 0;
+  display: grid;
+  grid-template-columns: minmax(230px, 330px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 7vw, 82px);
+}
+
+.photo-column { margin: 0; }
+.profile-image { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #e5e3db; }
+.photo-caption { margin: 9px 0 0; color: var(--muted); font-size: 10px; }
+
+.profile-details { padding-top: 7px; }
+.intro { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 12px; }
+.intro h1 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 650; letter-spacing: -.035em; line-height: 1.45; }
+.student-id { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+.student-id span { margin-left: 5px; color: var(--foreground); }
+
+.info-section { margin-top: 25px; }
+.info-section h2, .goal-section h2 { margin: 0 0 9px; font-size: 14px; font-weight: 700; }
+.info-section p, .goal-section p { max-width: 500px; margin: 0; color: #5f6660; font-size: 13px; line-height: 1.9; }
+.interest-list { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding-left: 19px; color: #5f6660; font-size: 13px; line-height: 1.8; }
+.goal-section { margin-top: 25px; padding-top: 19px; border-top: 1px solid var(--line); }
+
+.site-footer { display: none; }
+
+@media (max-width: 680px) {
+  .page-shell { width: min(520px, calc(100% - 36px)); }
+  .profile { max-width: 430px; padding: 30px 0 38px; grid-template-columns: 1fr; gap: 28px; }
+  .photo-column { width: min(100%, 300px); }
+  .profile-details { padding-top: 0; }
+  .site-header { min-height: 65px; }
+}
+
+@media (max-width: 380px) {
+  .page-shell { width: calc(100% - 28px); }
+}
