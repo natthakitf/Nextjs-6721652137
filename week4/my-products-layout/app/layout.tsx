@@ -14,12 +14,17 @@ export default function RootLayout({
     <html lang="th">
       <body>
         <div className="site">
-          <nav className="navigation">
-            <Link href="/">หน้าแรก</Link>
-            <Link href="/products">สินค้า</Link>
-            <Link href="/about">เกี่ยวกับ</Link>
-            <Link href="/contact">ติดต่อ</Link>
-          </nav>
+          <header className="site-header">
+            <Link href="/" className="brand">
+              ร้านค้าของฉัน
+            </Link>
+            <nav className="navigation" aria-label="เมนูหลัก">
+              <Link href="/">หน้าแรก</Link>
+              <Link href="/products">สินค้า</Link>
+              <Link href="/about">เกี่ยวกับ</Link>
+              <Link href="/contact">ติดต่อ</Link>
+            </nav>
+          </header>
           {children}
           <footer className="footer">© 2026 ร้านค้าของฉัน</footer>
         </div>
